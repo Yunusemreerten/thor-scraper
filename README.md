@@ -1,14 +1,21 @@
-# Thor'un Scraper'ı (Tor SOCKS5 Web Scraper)
+# Thor'un Scraper'Ä± (Tor SOCKS5 Web Scraper)
 
-Bu proje, `targets.yaml` dosyasındaki hedef URL'lere **Tor üzerinden (SOCKS5)** istek atar.
-Başarılı (2xx) yanıtların HTML içeriğini `output/html/` altına kaydeder ve tarama raporlarını `output/logs/` altında üretir.
+Bu proje, `targets.yaml` dosyasÄ±ndaki hedef URL'lere **Tor Ã¼zerinden (SOCKS5)** istek atar.
+BaÅŸarÄ±lÄ± (2xx) yanÄ±tlarÄ±n HTML iÃ§eriÄŸini `output/html/` altÄ±na kaydeder ve tarama raporlarÄ±nÄ± `output/logs/` altÄ±nda Ã¼retir.
 
 ## Gereksinimler
-- Tor Browser (çalışır durumda, CONNECT edilmiş)
+- Tor Browser (Ã§alÄ±ÅŸÄ±r durumda, CONNECT edilmiÅŸ)
 - Go (Golang)
 
 ## Kurulum
-Projeyi klasöre aldıktan sonra:
+Projeyi klasÃ¶re aldÄ±ktan sonra:
+
+## Ã‡alÄ±ÅŸtÄ±rma
+
+Tor Browser aÃ§Ä±k ve baÄŸlÄ±yken:
+
+go run main.go -in targets.yaml -socks 127.0.0.1:9150
+
 
 ```bash
 go mod init thor-scraper
@@ -16,33 +23,32 @@ go get golang.org/x/net/proxy
 
 
 
-## 1. Amaç
-Bu çalışmanın amacı, `targets.yaml` dosyasında listelenen hedef URL’lere **Tor ağı üzerinden (SOCKS5 proxy)** erişim sağlayarak:
-- hedeflerin erişilebilirliğini test etmek,
-- başarılı yanıtların HTML içeriğini kaydetmek,
-- tüm sonuçları log ve JSON formatında raporlamaktır.
+## 1. AmaÃ§
+Bu Ã§alÄ±ÅŸmanÄ±n amacÄ±, `targets.yaml` dosyasÄ±nda listelenen hedef URLâ€™lere **Tor aÄŸÄ± Ã¼zerinden (SOCKS5 proxy)** eriÅŸim saÄŸlayarak:
+- hedeflerin eriÅŸilebilirliÄŸini test etmek,
+- baÅŸarÄ±lÄ± yanÄ±tlarÄ±n HTML iÃ§eriÄŸini kaydetmek,
+- tÃ¼m sonuÃ§larÄ± log ve JSON formatÄ±nda raporlamaktÄ±r.
 
-## 2. Yöntem
-Uygulama Go dili ile geliştirilmiştir. Ağ trafiği doğrudan internete çıkmadan, Tor Browser’ın sağladığı SOCKS5 proxy üzerinden yönlendirilmiştir.
+## 2. YÃ¶ntem
+Uygulama Go dili ile geliÅŸtirilmiÅŸtir. AÄŸ trafiÄŸi doÄŸrudan internete Ã§Ä±kmadan, Tor Browserâ€™Ä±n saÄŸladÄ±ÄŸÄ± SOCKS5 proxy Ã¼zerinden yÃ¶nlendirilmiÅŸtir.
 
 - Proxy: `127.0.0.1:9150` (Tor Browser)
-- İstek tipi: HTTP GET
-- Başarı kriteri: HTTP 2xx
-- Başarılı hedeflerde çıktı: `output/html/*.html`
-- Hata durumunda: Program durmadan sıradaki hedefe geçer.
+- Ä°stek tipi: HTTP GET
+- BaÅŸarÄ± kriteri: HTTP 2xx
+- BaÅŸarÄ±lÄ± hedeflerde Ã§Ä±ktÄ±: `output/html/*.html`
+- Hata durumunda: Program durmadan sÄ±radaki hedefe geÃ§er.
 
-## 3. Tor Doğrulaması
-Tor üzerinden çıkış yapıldığını doğrulamak için `https://check.torproject.org/api/ip` endpoint’i kullanılmıştır.
-Çalıştırma sırasında:
+## 3. Tor DoÄŸrulamasÄ±
+Tor Ã¼zerinden Ã§Ä±kÄ±ÅŸ yapÄ±ldÄ±ÄŸÄ±nÄ± doÄŸrulamak iÃ§in `https://check.torproject.org/api/ip` endpointâ€™i kullanÄ±lmÄ±ÅŸtÄ±r.
+Ã‡alÄ±ÅŸtÄ±rma sÄ±rasÄ±nda:
 - `is_tor=true`
-sonucu alınmış ve `output/logs/scan_meta.json` dosyasına kaydedilmiştir.
+sonucu alÄ±nmÄ±ÅŸ ve `output/logs/scan_meta.json` dosyasÄ±na kaydedilmiÅŸtir.
 
 
+BaÅŸarÄ±lÄ± hedeflerin HTML Ã§Ä±ktÄ±larÄ± `output/html/` altÄ±nda oluÅŸturulmuÅŸtur.
+BaÅŸarÄ±sÄ±z hedefte alÄ±nan hata, onion servisinin geÃ§ici olarak eriÅŸilememesi veya Tor tarafÄ±ndaki baÄŸlantÄ± hatalarÄ± ile iliÅŸkilidir.
 
-Başarılı hedeflerin HTML çıktıları `output/html/` altında oluşturulmuştur.
-Başarısız hedefte alınan hata, onion servisinin geçici olarak erişilememesi veya Tor tarafındaki bağlantı hataları ile ilişkilidir.
-
-## 5. Üretilen Dosyalar
+## 4. Ãœretilen Dosyalar
 - `output/logs/scan_report.log`
 - `output/logs/scan_report.json`
 - `output/logs/scan_meta.json`
